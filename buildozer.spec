@@ -11,6 +11,7 @@ orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
 android.api = 30
+android.build_tools_version = 30.0.3
 android.ndk = 23b
 p4a.branch = develop
 android.arch = arm64-v8a
