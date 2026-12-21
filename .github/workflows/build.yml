@@ -17,6 +17,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
           pip install --upgrade pip cython==0.29.36 git+https://github.com/kivy/buildozer.git
+      - name: Prepare Android SDK
+        run: |
+          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses
+          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --install "platform-tools" "platforms;android-30" "build-tools;30.0.3"
+          if [ ! -e "$ANDROID_SDK_ROOT/tools" ]; then
+            ln -s "$ANDROID_SDK_ROOT/cmdline-tools/latest" "$ANDROID_SDK_ROOT/tools"
+          fi
+          echo "APP_ANDROID_SDK_PATH=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "APP_ANDROID_SKIP_UPDATE=true" >> "$GITHUB_ENV"
       - name: Build APK
         run: buildozer -v android debug
       - uses: actions/upload-artifact@v4
