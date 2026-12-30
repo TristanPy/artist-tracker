@@ -14,7 +14,7 @@ android.api = 30
 android.build_tools_version = 30.0.3
 android.sdk_path = /usr/local/lib/android/sdk
 android.skip_update = True
-android.ndk = 23b
+android.ndk_path = /usr/local/lib/android/sdk/ndk/27.3.13750724
 p4a.branch = develop
 android.arch = arm64-v8a
 
